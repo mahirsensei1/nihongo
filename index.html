@@ -1370,17 +1370,38 @@ function readyListening(){
   note.textContent=tr('Preparing audio…');
   if(l.sound?.src.startsWith('blob:'))URL.revokeObjectURL(l.sound.src);
   const a=l.sound=l.paper.track ? new Audio() : audioL('trackL');
+  const sources=[];
   if(l.paper.track){
    a.preload='auto';
-   const media=new URL(l.paper.track,document.baseURI);
-   if(media.protocol==='https:'||media.protocol==='http:')media.searchParams.set('v',l.paper.rev);
-   a.src=media.href;
+   const file=l.paper.track.split('/').pop();
+   const remote=/^https?:/.test(document.baseURI);
+   for(const path of remote?[file,l.paper.track]:[l.paper.track,file]){
+    const url=new URL(path,document.baseURI);
+    if(remote)url.searchParams.set('v',l.paper.rev);
+    sources.push(url.href)
+   }
+  }
+  let attempt=0;
+  function tryAudio(){
+   if(X?.listen!==l||l.sound!==a||X.stage!=='ready')return;
+   const token=++attempt;
+   if(l.paper.track)a.src=sources.shift();
+   a.play().catch(e=>{
+    if(token!==attempt||X?.listen!==l||l.sound!==a||X.stage!=='ready')return;
+    if(sources.length&&e.name!=='NotAllowedError')tryAudio();
+    else retry()
+   })
+  }
+  function failedSource(){
+   if(X?.listen!==l||l.sound!==a||X.stage!=='ready')return;
+   if(sources.length)tryAudio();
+   else{attempt++;retry()}
   }
   a.onplaying=()=>{
    if(X?.listen!==l||l.sound!==a)return;
    if(X.stage==='ready'){
     if(Number.isFinite(a.duration)&&Math.abs(a.duration-l.duration)>1){
-     a.pause();retry();return;
+     a.pause();failedSource();return;
     }
     X.stage='listening';showListening(l);keepScreen(l);
     l.watch=setInterval(()=>syncListening(l),150)
@@ -1392,7 +1413,7 @@ function readyListening(){
   a.onpause=()=>{if(!a.ended&&X?.listen===l&&X.stage==='listening')$('#lresume').hidden=false};
   a.onerror=()=>{
    if(X?.listen!==l)return;
-   if(X.stage==='ready'){retry();return}
+   if(X.stage==='ready'){failedSource();return}
    $('#lresume').hidden=false
   };
   a.ontimeupdate=()=>syncListening(l);
@@ -1402,7 +1423,7 @@ function readyListening(){
    X.spent[2]=Math.round(a.duration);endListening();window.onbeforeunload=null;
    X.stage='finished';xResult()
   };
-  a.play().catch(retry)
+  tryAudio()
  }
 }
 function enableWide(l){
