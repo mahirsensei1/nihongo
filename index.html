@@ -226,13 +226,62 @@ dialog::backdrop{background:rgba(8,13,35,.6);backdrop-filter:blur(3px)}
 .kw{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;padding:10px 0;border-top:1px solid var(--line);align-items:baseline}
 .kw b{font-size:22px;font-weight:500}
 .kw span{color:var(--muted);font-size:14px;grid-column:2}
-.vtools{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 14px}
-.vtools input{flex:1;min-width:180px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:16px}
-.vrow{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;padding:14px 18px;border-top:1px solid var(--line);width:100%;text-align:left;background:none;border-left:0;border-right:0;border-bottom:0;align-items:center}
-.vrow:first-child{border-top:0}
-.vrow .j{font-size:26px;word-break:keep-all}
+.vtools{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 16px;align-items:stretch}
+.vtools input{flex:1;min-width:180px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:16px}
+.vchoices{display:flex;gap:8px}
+.vchoices .btn{font-size:15px;min-height:44px;padding:10px 16px;gap:7px}
+.vchoices .btn[aria-pressed=true]{color:var(--indigo);background:var(--surface2);border-color:var(--indigo)}
+.vchoices svg,.vcover svg{width:17px;height:17px;flex:none}
+.vchoices [aria-pressed=false] .veye,.vchoices [aria-pressed=true] .vslash{display:none}
+.vhead,.vrow{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:22px;padding:16px 22px;align-items:center}
+.vhead{background:var(--surface2);border-radius:17px 17px 0 0;font-weight:600;font-size:14px;color:var(--muted);padding-block:11px}
+.vhead .vleft,.vface{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:18px;align-items:center}
+.vhead .vsay,.vpron{color:var(--indigo)}
+.vrow{position:relative;border-top:1px solid var(--line);text-align:left;scroll-margin-top:calc(var(--bar) + 12px)}
+.vrow:last-child{border-radius:0 0 17px 17px}
+.vrow .j{display:flex;align-items:center;gap:12px;font-size:24px;line-height:1.43;word-break:normal;min-width:0}
+.vrow .spk{flex-shrink:0;margin:0;position:relative;z-index:1}
+.vpron{font-size:19px;line-height:1.55;font-weight:500;overflow-wrap:anywhere}
 .vrow .e{font-size:17px;color:var(--muted)}
-#vlist.hide .vrow:not(.shown) .e{filter:blur(8px);user-select:none}
+.vleft,.vright{min-width:0;position:relative}
+.vcover,.vcheck{display:none}
+.vcheck{position:absolute;inset:0;width:100%;height:100%;padding:0;border:none;background:none;border-radius:10px;cursor:pointer}
+.vcheck:focus-visible{outline:2px solid var(--indigo);outline-offset:-3px}
+#vlist:is(.hide,.hide-ja) .vcheck{display:block}
+#vlist:is(.hide,.hide-ja) .vrow:hover{background:color-mix(in srgb,var(--indigo) 4%,transparent)}
+#vlist.hide .vrow:not(.shown) .e,#vlist.hide-ja .vrow:not(.shown) .vface{visibility:hidden;user-select:none}
+#vlist.hide .vrow:not(.shown) .vright .vcover,#vlist.hide-ja .vrow:not(.shown) .vleft .vcover{display:inline-flex;gap:9px;align-items:center;position:absolute;top:50%;left:0;transform:translateY(-50%);background:var(--surface2);color:var(--muted);border-radius:9px;padding:9px 14px}
+.vcover::after{content:"";width:40px;border-top:3px dotted currentColor}
+.vhint{display:none}
+#vlist.hide-ja .vrow:not(.shown) .vfull{display:none}
+#vlist.hide-ja .vrow:not(.shown) .vhint{display:inline}
+.vempty{padding:24px;text-align:center;color:var(--muted);margin:0}
+@media(max-width:780px){
+ .vtools{gap:9px}
+ .vtools input,.vchoices{flex:1 0 100%;width:100%;min-width:0}
+ .vchoices .btn{flex:1;min-width:0;padding:8px 5px;font-size:14px;gap:5px}
+ .vrow,.vhead{grid-template-columns:minmax(0,1.09fr) minmax(0,1fr);gap:14px;padding:14px}
+ .vhead{padding-block:9px;font-size:13px}
+ .vhead .vleft{display:block}
+ .vhead .vsay::before{content:" · "}
+ .vface{grid-template-columns:minmax(0,1fr);gap:4px}
+ .vrow .j{font-size:20px;gap:7px}
+ .vpron,.vrow .e .bn{font-size:17px}
+ .vrow .e{font-size:15px}
+ .vrow .spk{width:31px;height:31px;font-size:14px}
+}
+@media(max-width:440px){
+ .vrow,.vhead{padding-inline:11px;gap:10px}
+ .vhead .vleft{font-size:12px}
+ .vchoices .btn{font-size:13px}
+ .vchoices svg{width:15px}
+}
+@media(max-width:360px){
+ .vchoices svg{display:none}
+ .vrow .j{font-size:18px}
+ .vrow .e{font-size:14px}
+ .vpron,.vrow .e .bn{font-size:16px}
+}
 .spk{border:1px solid var(--line);background:var(--surface);border-radius:999px;width:34px;height:34px;font-size:15px;line-height:1;vertical-align:middle;margin-right:6px;padding:0}.spk:hover{border-color:var(--indigo)}
 .kread .spk{width:40px;height:40px}
 
@@ -2005,16 +2054,68 @@ function renderVocab(){
     VOCAB.map(([n,w])=>lv("Lesson "+n, w.length+" words"+(BNV[n]?" · Bilingual":""), String(n), "vocab"+n, true,studyTag("vocab",n))).join(""));
   $(".grid-lv").insertAdjacentHTML("beforebegin",studyLink("vocab",VOCAB.length));
 }
+// Each reading follows its lesson's original word order.
+const vocabPron={"1":["ওয়া-তা-শি","আ-না-তা","আ-নো হি-তো / আ-নো কা-তা","… সান","… চান","… জিন","সেন-সেই","ক্যো-ও-শি","গা-কু-সেই","কা-ই-শা-ইন","শা-ইন","গিং-কো-ও-ইন","ই-শা","কেং-কিউ-উ-শা","দা-ই-গা-কু","ব্যো-ও-ইন","দা-রে (দো-না-তা)","… সা-ই","নান-সা-ই (ও-ই-কু-ৎসু)","হা-ই","ই-ই-এ","হা-জি-মে-মা-শি-তে","… কা-রা কি-মা-শি-তা","[দো-ও-জো] ইয়ো-রো-শি-কু [ও-নে-গা-ই শি-মাস্]","শি-ৎসু-রেই দেস্ গা","ও-না-মা-এ ওয়া?","কো-চি-রা ওয়া … সান দেস্","আ-মে-রি-কা","ই-গি-রি-সু","ইন-দো","ইন-দো-নে-শি-আ","কাং-কো-কু","তা-ই","চু-উ-গো-কু","দো-ই-ৎসু","নি-হোন","বু-রা-জি-রু"],"2":["কো-রে","সো-রে","আ-রে","কো-নো …","সো-নো …","আ-নো …","হোন","জি-শো","জাশ্-শি","শিম-বুন","নো-ও-তো","তে-চো-ও","মেই-শি","কা-আ-দো","এম-পি-ৎসু","বো-ও-রু-পেন","শা-আ-পু-পেন-শি-রু","কা-গি","তো-কেই","কা-সা","কা-বান","শি-ই-ডি-ই","তে-রে-বি","রা-জি-ও","কা-মে-রা","কোম-পিউ-উ-তা-আ","কু-রু-মা","ৎসু-কু-এ","ই-সু","চো-কো-রে-এ-তো","কো-ও-হি-ই","[ও] মি-ইয়া-গে","এই-গো","নি-হোং-গো","… গো","নান","সো-ও","আ-নো-ও","এ!","দো-ও-জো","[দো-ও-জো] আ-রি-গা-তো-ও [গো-জা-ই-মাস্]","সো-ও দেস্ কা","চি-গা-ই-মাস্","আ","কো-রে কা-রা ও-সে-ওয়া নি না-রি-মাস্","কো-চি-রা কো-সো [দো-ও-জো] ইয়ো-রো-শি-কু ও-নে-গা-ই শি-মাস্"],"3":["কো-কো","সো-কো","আ-সো-কো","দো-কো","কো-চি-রা","সো-চি-রা","আ-চি-রা","দো-চি-রা","ক্যো-ও-শি-ৎসু","শো-কু-দো-ও","জি-মু-শো","কা-ই-গি-শি-ৎসু","উ-কে-ৎসু-কে","রো-বি-ই","হে-ইয়া","তো-ই-রে (ও-তে-আ-রা-ই)","কা-ই-দান","এ-রে-বে-এ-তা-আ","এ-সু-কা-রে-এ-তা-আ","জি-দো-ও-হাম-বা-ই-কি","দেন-ওয়া","[ও] কু-নি","কা-ই-শা","উ-চি","কু-ৎসু","নে-কু-তা-ই","ওয়া-ইন","উ-রি-বা","চি-কা","… কা-ই (গা-ই)","নাং-গা-ই","… এন","ই-কু-রা","হ্যা-কু","সেন","মান","সু-মি-মা-সেন","দো-ও-মো","ই-রাশ্-শা-ই-মা-সে","(… ও) মি-সে-তে কু-দা-সা-ই","[ও] কু-দা-সা-ই","জা","ই-তা-রি-আ","সু-ই-সু","ফু-রান-সু"],"4":["ও-কি-মাস্","নে-মাস্","হা-তা-রা-কি-মাস্","ইয়া-সু-মি-মাস্","বেং-ক্যো-ও-শি-মাস্","ও-ওয়া-রি-মাস্","দে-পা-আ-তো","গিং-কো-ও","ইউ-উ-বিং-ক্যো-কু","তো-শো-কান","বি-জু-ৎসু-কান","ই-মা","… জি","… ফুন (… পুন)","হান","নান-জি","নাম-পুন","গো-জেন","গো-গো","আ-সা","হি-রু","বান (ইয়ো-রু)","ও-তো-তো-ই","কি-নো-ও","ক্যো-ও","আ-শি-তা","আ-সাত্-তে","কে-সা","কোম-বান","ইয়া-সু-মি","হি-রু-ইয়া-সু-মি","শি-কেন","কা-ই-গি","এই-গা","মা-ই-আ-সা","মা-ই-বান","মা-ই-নি-চি","গে-ৎসু-ইয়ো-ও-বি","কা-ইয়ো-ও-বি","সু-ই-ইয়ো-ও-বি","মো-কু-ইয়ো-ও-বি","কিন-ইয়ো-ও-বি","দো-ইয়ো-ও-বি","নি-চি-ইয়ো-ও-বি","নান-ইয়ো-ও-বি","… কা-রা","… মা-দে","… তো …","তা-ই-হেন দেস্ নে","বাং-গো-ও","নাম-বান","সো-চি-রা","নিউ-উ-ইয়ো-ও-কু","পে-কিন"],"5":["ই-কি-মাস্","কি-মাস্","কা-এ-রি-মাস্","গাক্-কো-ও","সু-উ-পা-আ","এ-কি","হি-কো-ও-কি","ফু-নে","দেন-শা","চি-কা-তে-ৎসু","শিং-কান-সেন","বা-সু","তা-কু-শি-ই","জি-তেন-শা","আ-রু-ই-তে","হি-তো","তো-মো-দা-চি","কা-রে","কা-নো-জো","কা-জো-কু","হি-তো-রি-দে","সেন-শু-উ","কোন-শু-উ","রা-ই-শু-উ","সেং-গে-ৎসু","কোং-গে-ৎসু","রা-ই-গে-ৎসু","ক্যো-নেন","কো-তো-শি","রা-ই-নেন","… নেন","নান-নেন","… গা-ৎসু","নাং-গা-ৎসু","ৎসু-ই-তা-চি","ফু-ৎসু-কা","মিক্-কা","ইয়োক্-কা","ই-ৎসু-কা","মু-ই-কা","না-নো-কা","ইয়ো-ও-কা","কো-কো-নো-কা","তো-ও-কা","জু-উ-ইয়োক্-কা","হা-ৎসু-কা","নি-জু-উ-ইয়োক্-কা","… নি-চি","নান-নি-চি","ই-ৎসু","তান-জো-ও-বি","সো-ও দেস্ নে","আ-রি-গা-তো-ও গো-জা-ই-মা-শি-তা","দো-ও ই-তা-শি-মা-শি-তে","… বান-সেন","ৎসু-গি-নো","ফু-ৎসু-উ","কিউ-উ-কো-ও","তোক্-কিউ-উ"],"6":["তা-বে-মাস্","নো-মি-মাস্","সু-ই-মাস্","মি-মাস্","কি-কি-মাস্","ইয়ো-মি-মাস্","কা-কি-মাস্","কা-ই-মাস্","তো-রি-মাস্","শি-মাস্","আ-ই-মাস্","গো-হান","আ-সা-গো-হান","হি-রু-গো-হান","বাং-গো-হান","পান","তা-মা-গো","নি-কু","সা-কা-না","ইয়া-সা-ই","কু-দা-মো-নো","মি-জু","ও-চা","গিউ-উ-নিউ-উ","জু-উ-সু","বি-ই-রু","[ও] সা-কে","তা-বা-কো","তে-গা-মি","রে-পো-ও-তো","শা-শিন","বি-দে-ও","মি-সে","নি-ওয়া","শু-কু-দা-ই","তে-নি-সু","সাক্-কা-আ","[ও] হা-না-মি","না-নি","ইশ্-শো-নি","চোত্-তো","ই-ৎসু-মো","তো-কি-দো-কি","সো-রে-কা-রা","এ-এ","ই-ই দেস্ নে","ওয়া-কা-রি-মা-শি-তা","নান দেস্ কা","জা, মা-তা (আ-শি-তা)"],"7":["কি-রি-মাস্","ও-কু-রি-মাস্","আ-গে-মাস্","মো-রা-ই-মাস্","কা-শি-মাস্","কা-রি-মাস্","ও-শি-এ-মাস্","না-রা-ই-মাস্","কা-কে-মাস্ (দেন-ওয়া ও …)","তে","হা-শি","সু-পু-উন","না-ই-ফু","ফো-ও-কু","হা-সা-মি","পা-সো-কোন","কে-এ-তা-ই","মে-এ-রু","নেং-গা-জো-ও","পান-চি","হোচ্-চি-কি-সু","সে-রো-তে-এ-পু","কে-শি-গো-মু","কা-মি","হা-না","শা-ৎসু","পু-রে-জেন-তো","নি-মো-ৎসু","ও-কা-নে","কিপ্-পু","কু-রি-সু-মা-সু","চি-চি","হা-হা","ও-তো-ও-সান","ও-কা-আ-সান","মো-ও","মা-দা","কো-রে-কা-রা","(…) সু-তে-কি দেস্ নে","ই-রাশ্-শা-ই","দো-ও-জো ও-আ-গা-রি কু-দা-সা-ই","শি-ৎসু-রেই-শি-মাস্","(… ওয়া) ই-কা-গা দেস্ কা","ই-তা-দা-কি-মাস্","গো-চি-সো-ও সা-মা দে-শি-তা"],"8":["হান-সা-মু (না)","কি-রেই (না)","শি-জু-কা (না)","নি-গি-ইয়া-কা (না)","ইউ-উ-মেই (না)","শিন-সে-ৎসু (না)","গেং-কি (না)","হি-মা (না)","বেন-রি (না)","সু-তে-কি (না)","ও-ও-কি-ই","চি-ই-সা-ই","আ-তা-রা-শি-ই","ফু-রু-ই","ই-ই","ওয়া-রু-ই","আ-ৎসু-ই","সা-মু-ই","ৎসু-মে-তা-ই","মু-জু-কা-শি-ই","ইয়া-সা-শি-ই","তা-কা-ই","ইয়া-সু-ই","হি-কু-ই","ও-মো-শি-রো-ই","ও-ই-শি-ই","ই-সো-গা-শি-ই","তা-নো-শি-ই","শি-রো-ই","কু-রো-ই","আ-কা-ই","আ-ও-ই","সা-কু-রা","ইয়া-মা","মা-চি","তা-বে-মো-নো","তো-কো-রো","রিয়ো-ও","রে-সু-তো-রান","সেই-কা-ৎসু","[ও] শি-গো-তো","দো-ও","দোন-না","তো-তে-মো","আ-মা-রি","সো-শি-তে","… গা, …","ও-গেং-কি দেস্ কা","সো-ও দেস্ নে","মো-ও ইপ্-পা-ই ই-কা-গা দেস্ কা","(ই-ই-এ,) কেক্-কো-ও দেস্","ই-ই-এ","মা-তা ই-রাশ্-শাত্-তে কু-দা-সা-ই"],"9":["ওয়া-কা-রি-মাস্","আ-রি-মাস্","সু-কি (না)","কি-রা-ই (না)","জো-ও-জু (না)","হে-তা (না)","নো-মি-মো-নো","রিয়ো-ও-রি","সু-পো-ও-ৎসু","ইয়া-কিউ-উ","দান-সু","রিয়ো-কো-ও","ওং-গা-কু","উ-তা","কু-রা-শিক্-কু","জা-জু","কোন-সা-আ-তো","কা-রা-ও-কে","কা-বু-কি","এ","জি","কান-জি","হি-রা-গা-না","কা-তা-কা-না","রো-ও-মা-জি","কো-মা-কা-ই-ও-কা-নে","চি-কেত্-তো","জি-কান","ইয়ো-ও-জি","ইয়া-কু-সো-কু","আ-রু-বা-ই-তো","গো-জু-জিন","ওত্-তো / শু-জিন","ও-কু-সান","ৎসু-মা / কা-না-ই","কো-দো-মো","ইয়ো-কু","দা-ই-তা-ই","তা-কু-সান","সু-কো-শি","জেন-জেন","হা-ইয়া-কু","… কা-রা","দো-ও-শি-তে","কা-শি-তে কু-দা-সা-ই","ই-ই দেস্ ইয়ো","জান-নেন দেস্ (গা)","আ-আ","ইশ্-শো নি ই-কা-গা দেস্ কা","(… ওয়া) চোত্-তো","দা-মে দেস্ কা","মা-তা কোন-দো ও-নে-গা-ই শি-মাস্"],"10":["আ-রি-মাস্","ই-মাস্","ই-রো-ই-রো","ও-তো-কো-নো-হি-তো","ওন-না-নো-হি-তো","ও-তো-কো-নো-কো","ওন-না-নো-কো","ই-নু","নে-কো","পান-দা","জো-ও","কি","মো-নো","দেন-চি","হা-কো","সু-ইচ্-চি","রেই-জো-ও-কো","তে-এ-বু-রু","বেদ্-দো","তা-না","দো-আ","মা-দো","পো-সু-তো","মা-দো","বি-রু","এ-এ-টি-ই-এ-মু","কোম-বি-নি","কো-ও-এন","কিস্-সা-তেন","… ইয়া","নো-রি-বা","কেন","উ-এ","শি-তা","মা-এ","উ-শি-রো","মি-গি","হি-দা-রি","না-কা","সো-তো","তো-না-রি","চি-কা-কু","আ-ই-দা","… ইয়া … (না-দো)","(দো-ও-মো) সু-মি-মা-সেন","কো-ও-না-আ","ই-চি-বান-শি-তা"],"11":["ই-মাস্ (কো-দো-মো গা)","ই-মাস্ (নি-হোন নি)","কা-কা-রি-মাস্","ইয়া-সু-মি-মাস্","হি-তো-ৎসু","ফু-তা-ৎসু","মিত্-ৎসু","ইয়োত্-ৎসু","ই-ৎসু-ৎসু","মুত্-ৎসু","না-না-ৎসু","ইয়াত্-ৎসু","কো-কো-নো-ৎসু","তো-ও","ই-কু-ৎসু","হি-তো-রি","ফু-তা-রি","… নিন","… দা-ই","… মা-ই","… কা-ই","রিং-গো","মি-কান","সান-দো-ইচ্-চি","কা-রে-এ (রা-ই-সু)","আ-ই-সু-কু-রি-ই-মু","কিত্-তে","হা-গা-কি","ফু-উ-তো-ও","রিয়ো-ও-শিন","ক্যো-ও-দা-ই","আ-নি","ও-নি-ই-সান","আ-নে","ও-নে-এ-সান","ও-তো-ও-তো","ও-তো-ও-তো-সান","ই-মো-ও-তো","ই-মো-ও-তো-সান","গা-ই-কো-কু","রিউ-উ-গা-কু-সেই","কু-রা-সু","… জি-কান","… শু-উ-কান","… কা-গে-ৎসু","… নেন","… গু-রা-ই","দো-নো-গু-রা-ই","জেম-বু-দে","মিন-না","… দা-কে","কা-শি-কো-মা-রি-মা-শি-তা","ই-ই (ও) তেং-কি দেস্ নে","ও-দে-কা-কে দেস্ কা","চোত্-তো … মা-দে","ইত্-তে-রাশ্-শা-ই","ইত্-তে কি-মাস্","ফু-না-বিন","কো-ও-কু-উ-বিন (এ-আ-মে-এ-রু)","ও-নে-গা-ই শি-মাস্"],"12":["কান-তান (না)","চি-কা-ই","তো-ও-ই","হা-ইয়া-ই","ও-সো-ই","ও-ও-ই","সু-কু-না-ই","আ-তা-তা-কা-ই","সু-জু-শি-ই","আ-মা-ই","কা-রা-ই","ও-মো-ই","কা-রু-ই","ই-ই (কো-ও-হি-ই গা …)","কি-সে-ৎসু","হা-রু","না-ৎসু","আ-কি","ফু-ইউ","তেং-কি","আ-মে","ইউ-কি","কু-মো-রি","হো-তে-রু","কু-উ-কো-ও","উ-মি","সে-কা-ই","পা-আ-টি-ই","(ও) মা-ৎসু-রি","সু-কি-ইয়া-কি","সা-শি-মি","(ও) সু-শি","তেম-পু-রা","বু-তা-নি-কু","তো-রি-নি-কু","গিউ-উ-নি-কু","রে-মোন","ই-কে-বা-না","মো-মি-জি","দো-চি-রা","দো-চি-রা মো","ই-চি-বান","জুত্-তো","হা-জি-মে-তে","তা-দা-ই-মা","ও-কা-এ-রি না-সা-ই","ৎসু-কা-রে-মা-শি-তা"],"13":["আ-সো-বি-মাস্","ও-ইয়ো-গি-মাস্","মু-কা-এ-মাস্","ৎসু-কা-রে-মাস্","কেক্-কোন-শি-মাস্","কা-ই-মো-নো-শি-মাস্","শো-কু-জি-শি-মাস্","সাম-পো-শি-মাস্","তা-ই-হেন (না)","হো-শি-ই","হি-রো-ই","সে-মা-ই","পু-উ-রু","কা-ওয়া","বি-জু-ৎসু","ৎসু-রি","সু-কি-ই","শু-উ-মা-ৎসু","(ও) শো-ও-গা-ৎসু","… গো-রো","না-নি-কা","দো-কো-কা","নো-দো গা কা-ওয়া-কি-মা-শি-তা","ও-না-কা গা সু-কি-মাস্","সো-ও শি-মা-শো-ও","গো-চু-উ-মোন ওয়া?","তেই-শো-কু","গিউ-উ-দোন","(শো-ও-শো-ও) ও-মা-চি কু-দা-সা-ই","… দে-গো-জা-ই-মাস্","বে-ৎসু-বে-ৎসু-নি"],"14":["ৎসু-কে-মাস্","কে-শি-মাস্","আ-কে-মাস্","শি-মে-মাস্","ই-সো-গি-মাস্","মা-চি-মাস্","মো-চি-মাস্","তো-রি-মাস্","তে-ৎসু-দা-ই-মাস্","ইয়ো-বি-মাস্","হা-না-শি-মাস্","ৎসু-কা-ই-মাস্","তো-মে-মাস্","মি-সে-মাস্","ও-শি-এ-মাস্","সু-ওয়া-রি-মাস্","তা-চি-মাস্","হা-ই-রি-মাস্","দে-মাস্","ফু-রি-মাস্","কো-পি-ই-শি-মাস্","দেং-কি","এ-আ-কোন","পা-সু-পো-ও-তো","না-মা-এ","জু-উ-শো","চি-জু","শি-ও","সা-তো-ও","মোন-দা-ই","কো-তা-এ","ইয়ো-মি-কা-তা","… কা-তা","মাস্-সু-গু","ইউক্-কু-রি","সু-গু","মা-তা","আ-তো-দে","মো-ও-সু-কো-শি","মো-ও …","সা-আ","আ-রে?","মা-গা-রি-মাস্","কো-রে দে ও-নে-গা-ই শি-মাস্"],"15":["ও-কি-মাস্","ৎসু-কু-রি-মাস্","উ-রি-মাস্","শি-রি-মাস্","সু-মি-মাস্","কেং-কিউ-উ-শি-মাস্","শি-রিয়ো-ও","কা-তা-রো-গু","জি-কো-কু-হ্যো-ও","ফু-কু","সেই-হিন","সো-ফু-তো","দেন-শি-জি-শো","কেই-জা-ই","শি-ইয়া-কু-শো","কো-ও-কো-ও","হা-ই-শা","দো-কু-শিন","সু-মি-মা-সেন","মি-না-সান","ও-মো-ই-দা-শি-মাস্","ই-রাশ্-শা-ই-মাস্"],"16":["নো-রি-মাস্","ও-রি-মাস্","নো-রি-কা-এ-মাস্","আ-বি-মাস্","ই-রে-মাস্","দা-শি-মাস্","ও-রো-শি-মাস্","হা-ই-রি-মাস্","দে-মাস্","ও-শি-মাস্","নো-মি-মাস্","হা-জি-মে-মাস্","কেং-গা-কু-শি-মাস্","দেন-ওয়া-শি-মাস্","ওয়া-কা-ই","না-গা-ই","মি-জি-কা-ই","আ-কা-রু-ই","কু-রা-ই","কা-রা-দা","আ-তা-মা","কা-মি","কা-ও","মে","মি-মি","হা-না","কু-চি","হা","ও-না-কা","আ-শি","সে","সা-আ-বি-সু","জো-গিং-গু","শা-ওয়া-আ","মি-দো-রি","(ও) তে-রা","জিন-জা","… বান","দো-ও ইয়াত্-তে","দো-নো …","দো-রে","সু-গো-ই দেস্ নে","(ই-ই-এ) মা-দা-মা-দা দেস্","ও-হি-কি-দা-শি দেস্ কা","মা-জু","ৎসু-গি-নি","ক্যাশ্-শু-কা-আ-দো","আন-শো-ও বাং-গো-ও","কিং-গা-কু","কা-কু-নিন","বো-তান"],"17":["ও-বো-এ-মাস্","ওয়া-সু-রে-মাস্","না-কু-শি-মাস্","হা-রা-ই-মাস্","কা-এ-শি-মাস্","দে-কা-কে-মাস্","নু-গি-মাস্","মোত্-তে ই-কি-মাস্","মোত্-তে-কি-মাস্","শিম-পা-ই-শি-মাস্","জাং-গ্যো-ও-শি-মাস্","শুচ্-চো-ও-শি-মাস্","নো-মি-মাস্","হা-ই-রি-মাস্","তা-ই-সে-ৎসু (না)","দা-ই-জো-ও-বু (না)","আ-বু-না-ই","কিন-এন","হো-কেন-শো-ও","নে-ৎসু","ব্যো-ও-কি","কু-সু-রি","(ও) ফু-রো","উ-ওয়া-গি","শি-তা-গি","নি-সান-নি-চি","নি, সান …","… মা-দে-নি","দে-সু-কা-রা","দো-ও ই-তা-শি-মা-শি-তা কা","নো-দো","(… গা) ই-তা-ই দেস্","কা-জে","সো-রে-কা-রা","ও-দা-ই-জি-নি"],"18":["দে-কি-মাস্","আ-রা-ই-মাস্","হি-কি-মাস্","উ-তা-ই-মাস্","আ-ৎসু-মে-মাস্","সু-তে-মাস্","কা-এ-মাস্","উন-তেন-শি-মাস্","ইয়ো-ইয়া-কু-শি-মাস্","পি-আ-নো","… মে-এ-তো-রু","গেং-কিন","শু-মি","নিক্-কি","ও-ই-নো-রি","কা-চো-ও","বু-চো-ও","শা-চো-ও","দো-ও-বু-ৎসু","উ-মা","ইন-তা-আ-নেত্-তো","তো-কু-নি","হে-এ","সো-রে ওয়া ও-মো-শি-রো-ই দেস্ নে","না-কা-না-কা","হোন-তো-ও দেস্ কা","জে-হি"],"19":["নো-বো-রি-মাস্","তো-মা-রি-মাস্","সো-ও-জি-শি-মাস্","সেন-তা-কু-শি-মাস্","না-রি-মাস্","নে-মু-ই","ৎসু-ইয়ো-ই","ইয়ো-ওয়া-ই","রেন-শু-উ","গো-রু-ফু","সু-মো-ও","ও-চা","হি","চো-ও-শি","ই-চি-দো","ই-চি-দো-মো","দান-দান","মো-ও-সু-গু","ও-কা-গে-সা-মা-দে","দে-মো","কাম-পা-ই","দা-ই-এত্-তো","মু-রি","কা-রা-দা নি ই-ই"],"20":["ই-রি-মাস্","শি-রা-বে-মাস্","শু-উ-রি-শি-মাস্","বো-কু","কি-মি","… কুন","উন","উ-উন","কো-তো-বা","কি-মো-নো","বি-জা","হা-জি-মে","ও-ওয়া-রি","কোচ্-চি","সোচ্-চি","আচ্-চি","দোচ্-চি","মিন-না-দে","… কে-দো","ও-না-কা গা ইপ্-পা-ই দেস্","ইয়ো-কাত্-তা-রা","ই-রো-ই-রো"],"21":["ও-মো-ই-মাস্","ই-ই-মাস্","কা-চি-মাস্","মা-কে-মাস্","আ-রি-মাস্","ইয়া-কু-নি-তা-চি-মাস্","উ-গো-কি-মাস্","ইয়া-মে-মাস্","কি ও ৎসু-কে-মাস্","রিউ-উ-গা-কু-শি-মাস্","মু-দা (না)","ফু-বেন (না)","সু-গো-ই","হোন-তো-ও","উ-সো","জি-দো-ও-শা","কো-ও-ৎসু-উ","বুক্-কা","হো-ও-সো-ও","নিউ-উ-সু","আ-নি-মে","মাং-গা","দে-জা-ইন","ইউ-মে","তেন-সা-ই","শি-আ-ই","ই-কেন","হা-না-শি","চি-কিউ-উ","ৎসু-কি","সা-ই-কিন","তা-বুন","কিত্-তো","হোন-তো-ও-নি","সোন-না-নি","… নি-ৎসু-ই-তে","হি-সা-শি-বু-রি দেস্ নে","… দে-মো নো-মি-মা-সেন কা","মো-চি-রোন","মো-ও কা-এ-রা-না-ই তো…"],"22":["কি-মাস্","হা-কি-মাস্","কা-বু-রি-মাস্","কা-কে-মাস্","শি-মাস্","উ-মা-রে-মাস্","ওয়া-তা-শি-তা-চি","কো-ও-তো","সে-এ-তা-আ","সু-উ-ৎসু","বো-ও-শি","মে-গা-নে","কে-এ-কি","(ও) বেন-তো-ও","রো-বোত্-তো","ইউ-উ-মো-আ","ৎসু-গো-ও","ইয়ো-কু","এ-এ-তো","ও-মে-দে-তো-ও (গো-জা-ই-মাস্)","ও-সা-গা-শি দেস্ কা","দে-ওয়া","কো-চি-রা","ইয়া-চিন"],"23":["কি-কি-মাস্","মা-ওয়া-শি-মাস্","হি-কি-মাস্","কা-এ-মাস্","সা-ওয়া-রি-মাস্","দে-মাস্","আ-রু-কি-মাস্","ওয়া-তা-রি-মাস্","মা-গা-রি-মাস্","সা-বি-শি-ই","(ও) ইউ","ও-তো","সা-ই-জু","কো-শো-ও","মি-চি","কো-ও-সা-তেন","শিং-গো-ও","কা-দো","হা-শি","চু-উ-শা-জো-ও","তা-তে-মো-নো","নাং-কা-ই-মো","… মে"],"24":["কু-রে-মাস্","না-ও-শি-মাস্","ৎসু-রে-তে ই-কি-মাস্","ৎসু-রে-তে-কি-মাস্","ও-কু-রি-মাস্","শো-ও-কা-ই-শি-মাস্","আন-না-ই-শি-মাস্","সে-ৎসু-মেই-শি-মাস্","ও-জি-ই-সান","ও-বা-আ-সান","জুম-বি","হিক্-কো-শি","(ও) কা-শি","হো-ও-মু-সু-তেই","জেম-বু","জি-বুন-দে"],"25":["কাং-গা-এ-মাস্","ৎসু-কি-মাস্","তো-রি-মাস্","তা-রি-মাস্","ই-না-কা","চান-সু","ও-কু","মো-শি (… তা-রা)","ই-মি","মো-শি-মো-শি","তেং-কিন","কো-তো","হি-মা","(ই-রো-ই-রো) ও-সে-ওয়া নি না-রি-মা-শি-তা","গাম-বা-রি-মাস্","দো-ও-জো ও-গেং-কি দে"]};
+const vocabSpelling={"きんょうび":"きんようび","あたらし":"あたらしい","またいらっしってください":"またいらっしゃってください","けっさてん":"きっさてん","いちあんした":"いちばんした","あとうと":"おとうと","おでかけます":"おでかけですか","おかいりなさい":"おかえりなさい","ジョッギング":"ジョギング","しゅっちょします":"しゅっちょうします","じゅうんび":"じゅんび","ホームスティ":"ホームステイ"};
+const vocabHints={
+ '～ちゃん':["Affectionate suffix for a child's name","শিশুদের নামের পরে বসে (স্নেহের ডাক)"],
+ 'だれ（どなた）':["Who (plain / polite)","কে (সাধারণ ও বিনয়ী রূপ)"],
+ '～でございます':["To be (very polite)","হওয়া বা থাকা (অতি ভদ্র রূপ)"],
+ 'いらっしゃいます':["To be (honorific)","আছেন (সম্মানসূচক)"]
+};
+const vocabEye=`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12S5.5 5 12 5s10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>`;
+const vocabSlash=`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M9 5.5Q17 3 22 12l-2.1 3M6 7Q3 9 2 12q6 10 15 6M10 10a3 3 0 0 0 4 4"/></svg>`;
+let vocabMode='';
+function setVocabMode(mode){
+ const list=$('#vlist');
+ vocabMode=mode;
+ list.classList.toggle('hide',mode==='meanings');
+ list.classList.toggle('hide-ja',mode==='japanese');
+ for(const row of $$('.vrow.shown',list)){
+  row.classList.remove('shown');
+  $('.vcheck',row).setAttribute('aria-expanded','false');
+ }
+ for(const button of $$('.vchoices button',app)){
+  const active=button.dataset.mode===mode;
+  button.setAttribute('aria-pressed',String(active));
+  $('.vlabel',button).textContent=(active?'Show ':'Hide ')+(button.dataset.mode==='meanings'?'meanings':'Japanese');
+ }
+ if(mode==='japanese' && window.speechSynthesis?.speaking) speechSynthesis.cancel();
+}
 function renderVocabLesson(n){
-  const L = VOCAB.find(x=>x[0]===n); if(!L) return renderVocab();
-  const BL = BNV[n]||[]; const WS = L[1].map((w,i)=>[w[0],w[1],BL[i]||""]);
-  const rows = ws => ws.map(w=>`<div class="vrow" data-action="vrow" role="button" tabindex="0"><span class="j" lang="ja">${spk(w[0])} ${esc(w[0])}</span><span class="e">${esc(w[1])}${w[2]?`<b class="bn">${esc(w[2])}</b>`:""}</span></div>`).join("");
-  app.innerHTML = crumbs([["Learning","home"],["N5","n5"],["Learn vocabulary","vocab"],["Lesson "+n,""]]) + `<section style="margin-top:18px"><h2 style="font-size:32px">Lesson ${n} vocabulary</h2><p class="sub">${L[1].length} words. Hide the English and tap a row to check yourself.</p>
-    <div class="vtools"><input id="vq" type="search" placeholder="Search this lesson" aria-label="Search this lesson"><button class="btn btn-ghost btn-sm" data-action="vtoggle">Hide English</button></div>
-    <div class="card" id="vlist">${rows(WS)}</div>
-    <div style="display:flex;gap:10px;margin:22px 0 40px;flex-wrap:wrap">${progressButton("vocab",n)}${n>1?`<button class="btn btn-ghost" data-action="go" data-to="vocab${n-1}">Previous lesson</button>`:""}${n<25?`<button class="btn btn-primary" data-action="go" data-to="vocab${n+1}">Next lesson</button>`:""}</div></section>`;
-  $("#vq").addEventListener("input", e=>{ const q=e.target.value.trim().toLowerCase(); $("#vlist").innerHTML = rows(WS.filter(w=>!q||w[0].toLowerCase().includes(q)||w[1].toLowerCase().includes(q)||w[2].includes(q))); });
-  window.scrollTo(0,0);
+ const L=VOCAB.find(x=>x[0]===n);if(!L)return renderVocab();
+ const compact=t=>t.normalize('NFC').toLowerCase().replace(/[-\s্]/gu,'');
+ const WS=L[1].map(([original,en],i)=>{
+  const jp=vocabSpelling[original]||original, bn=BNV[n][i], pron=vocabPron[n][i];
+  return {jp,en,bn,pron,i,keys:[jp,original,en,bn,pron,pron.replaceAll('ওয়া','ও')].map(compact)};
+ });
+ const cover=`<span class="vcover" aria-hidden="true">${vocabSlash}</span>`;
+ const toggler=(mode,action)=>`<button type="button" class="btn btn-ghost btn-sm" data-action="${action}" data-mode="${mode}" aria-controls="vlist" aria-pressed="false"><span class="vslash">${vocabSlash}</span><span class="veye">${vocabEye}</span><span class="vlabel"></span></button>`;
+ const rows=ws=>ws.map(({jp,en,bn,pron,i})=>{
+  const hint=vocabHints[jp];
+  const meaning=(v,index)=>hint?`<span class="vfull">${esc(v)}</span><span class="vhint">${esc(hint[index])}</span>`:esc(v);
+  return `<div class="vrow" data-action="vrow">
+   <div class="vleft"><div class="vface">
+    <div class="j" lang="ja">${spk(jp)}<span>${esc(jp)}</span></div>
+    <span class="vpron" lang="bn" dir="ltr">${esc(pron)}</span>
+   </div>${cover}</div>
+   <div class="vright"><div class="e" lang="en"><span>${meaning(en,0)}</span><b class="bn" lang="bn">${meaning(bn,1)}</b></div>${cover}</div>
+   <button type="button" class="vcheck" aria-expanded="false" aria-label="Check word ${i+1}"></button>
+  </div>`;
+ }).join('')||'<p class="vempty">No matching words</p>';
+ app.innerHTML=crumbs([["Learning","home"],["N5","n5"],["Learn vocabulary","vocab"],["Lesson "+n,""]])+`<section style="margin-top:18px"><h2 style="font-size:32px">Lesson ${n} vocabulary</h2><p class="sub">${WS.length} words. Hide the meanings or the Japanese and its pronunciation. Tap a row to check your answer.</p>
+   <div class="vtools"><input id="vq" type="search" placeholder="Search this lesson" aria-label="Search this lesson"><div class="vchoices">${toggler('meanings','vtoggle')}${toggler('japanese','vJapanese')}</div></div>
+   <div class="card" id="vlist">
+    <div class="vhead"><div class="vleft"><span>Japanese</span><span class="vsay" lang="bn">উচ্চারণ</span></div><span>Meaning</span></div>
+    <div id="vwords">${rows(WS)}</div>
+   </div>
+   <div style="display:flex;gap:10px;margin:22px 0 40px;flex-wrap:wrap">${progressButton("vocab",n)}${n>1?`<button class="btn btn-ghost" data-action="go" data-to="vocab${n-1}">Previous lesson</button>`:""}${n<25?`<button class="btn btn-primary" data-action="go" data-to="vocab${n+1}">Next lesson</button>`:""}</div></section>`;
+ setVocabMode(vocabMode);
+ $('#vq').addEventListener('input',e=>{
+  const q=compact(e.target.value);
+  $('#vwords').innerHTML=rows(WS.filter(w=>!q||w.keys.some(k=>k.includes(q))));
+ });
+ window.scrollTo(0,0);
 }
 function renderKanjiLearn(){
   app.innerHTML = crumbs([["Learning","home"],["N5","n5"],["Learn kanji",""]]) + `<section style="margin-top:18px"><h2 style="font-size:32px">N5 kanji</h2><p class="sub">${KANJI.length} kanji. Tap one to see its readings and the words you meet it in.</p>
@@ -2482,8 +2583,13 @@ All lessons|সব পাঠ
 Previous lesson|আগের পাঠ
 Next lesson|পরের পাঠ
 Search this lesson|এই পাঠে খুঁজুন
-Hide English|অর্থ লুকান
-Show English|অর্থ দেখুন
+Hide meanings|অর্থ লুকান
+Show meanings|অর্থ দেখান
+Hide Japanese|জাপানিজ লুকান
+Show Japanese|জাপানিজ দেখান
+Japanese|জাপানিজ
+Meaning|অর্থ
+No matching words|কোনো শব্দ পাওয়া যায়নি
 N5 kanji|N5 কানজি
 N4 kanji|N4 কানজি
 105 kanji. Tap one to see its readings and the words you meet it in.|১০৫টি কানজি। উচ্চারণ ও শব্দ দেখতে একটি কানজিতে চাপ দিন।
@@ -2592,7 +2698,8 @@ function tr(s){
  return s.replace(/^Lesson (\d+) vocabulary$/,'পাঠ $1 • শব্দভান্ডার')
  .replace(/^Lesson (\d+)(:?)$/,'পাঠ $1$2')
  .replace(/^(\d+) words · Bilingual$/,'$1টি শব্দ · দুই ভাষায়')
- .replace(/^(\d+) words\. Hide the English.+$/,'$1টি শব্দ। অর্থ লুকিয়ে নিজে চেষ্টা করুন। অর্থ দেখতে সারিতে চাপ দিন।')
+ .replace(/^(\d+) words\. Hide the meanings.+$/,'$1টি শব্দ। অর্থ অথবা জাপানিজ ও উচ্চারণ লুকিয়ে অনুশীলন করুন। উত্তর মিলিয়ে দেখতে সারিতে চাপ দিন।')
+ .replace(/^Check word (\d+)$/,'$1 নম্বর শব্দের উত্তর মিলিয়ে দেখুন')
  .replace(/^(\d+) rules with explanations and examples\.$/,'উদাহরণ ও ব্যাখ্যাসহ $1টি নিয়ম।')
  .replace(/^Twenty sets of (N\d) kanji words\..+$/,'$1 কানজির ২০টি সেট। প্রতি সেটে ৫০টি প্রশ্ন ও ৩০ মিনিট। জমা দিলেই ফলাফল দেখবেন।')
  .replace(/^(?:Start|Take) set (\d+)$/,'সেট $1 শুরু করুন')
@@ -2674,8 +2781,11 @@ document.addEventListener("click", e => {
   }
   else if(a==="speak") speak(el.dataset.t);
   else if(a==="closeKanji") $("#dlgKanji").close();
-  else if(a==="vtoggle"){ const l=$("#vlist"); l.classList.toggle("hide"); el.textContent = l.classList.contains("hide") ? "Show English" : "Hide English"; }
-  else if(a==="vrow") el.classList.toggle("shown");
+else if(a==="vtoggle"||a==="vJapanese") setVocabMode(vocabMode===el.dataset.mode?"":el.dataset.mode);
+  else if(a==="vrow"&&vocabMode){
+   const expanded=el.classList.toggle("shown");
+   $(".vcheck",el).setAttribute("aria-expanded",String(expanded));
+  }
   else if(a==="closeSubmit") $("#dlgSubmit").close();
   else if(a==="confirmSubmit"){ if(Y && Y.stage==="part") finishMcq(false); else if(X && X.stage==="part") finishPart(false); else finish(false); }
   else if(a==="ySubmit") yTrySubmit();
