@@ -7,7 +7,7 @@
 <title>Mahir Nihongo</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://apis.google.com; frame-src https://mahir-nihongo.firebaseapp.com; connect-src https://mahir-nihongo.firebaseapp.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; style-src 'unsafe-inline'; img-src data: blob:; media-src 'self' blob: https://mahir-nihongo-audio.mb9453255.workers.dev; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://apis.google.com; frame-src https://mahir-nihongo.firebaseapp.com; connect-src https://mahir-nihongo.firebaseapp.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; style-src 'unsafe-inline'; img-src data: blob:; media-src 'self' blob: https://www.3anet.co.jp https://mahir-nihongo-audio.mb9453255.workers.dev; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b94332'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23fff9ec' font-family='serif'%3E%E6%97%A5%3C/text%3E%3C/svg%3E">
 <style>
 :root{
@@ -1172,11 +1172,29 @@ html[lang=bn] .paperTile .fullCard b{font-size:22px}
 .trail .gprompt>div.compound{font-size:clamp(36px,13vw,76px);white-space:nowrap}
 .gprompt .qkind{color:#126052;font:700 12px system-ui;letter-spacing:1px}
 .trail .gchoices b{word-break:normal;overflow-wrap:anywhere}
-#syncIssue{position:fixed;bottom:12px;left:12px;z-index:90;background:var(--surface);color:var(--ink);border:1px solid var(--accent);padding:12px;border-radius:12px}</style></head>
+#syncIssue{position:fixed;bottom:12px;left:12px;z-index:90;background:var(--surface);color:var(--ink);border:1px solid var(--accent);padding:12px;border-radius:12px}
+#listenNav svg{height:21px;width:21px}
+@media(min-width:941px) and (max-width:1200px){.top .wrap{gap:9px;padding-inline:15px}.primary{margin-left:5px;gap:13px}.primary button{font-size:13px;gap:5px}.brand b{font-size:19px}#nameChip .nm{max-width:55px}.top .brand{gap:4px}}
+@media(min-width:941px) and (max-width:1050px){.primary svg{display:none}.top .brand b{font-size:18px}}
+@media(max-width:940px){
+:root[data-theme],:root{--bar:60px}
+.top .wrap{height:60px;flex-wrap:nowrap;align-items:center;padding-top:0}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+.top .primary{position:fixed;bottom:0;left:0;width:100%;background:var(--surface);border-top:1px solid var(--line);gap:0;height:calc(66px + env(safe-area-inset-bottom));padding:0 0 env(safe-area-inset-bottom);display:flex;justify-content:space-around;box-shadow:0 -4px 12px #1234;z-index:30}
+.top .primary button{flex:1;font-size:12px;gap:4px;flex-direction:column;justify-content:center}
+.top .primary button svg{display:block;width:22px;height:22px}
+.top .primary button[aria-current]:after{top:0;left:25%;width:50%}
+#syncIssue{bottom:calc(73px + env(safe-area-inset-bottom))}
+}
+@media(max-width:940px){.top #nameChip.signInChip{min-width:max-content;width:auto}.top #nameChip.signInChip #nameLabel{max-width:none}}
+@media(max-width:460px){.top #nameChip.signInChip #avatar{display:none}.top #nameChip.signInChip{padding:6px 7px;font-size:12px}.top .wrap{gap:5px;padding-inline:8px}.top .brand b{font-size:16px}}
+@media(max-width:375px){.top .brand b{font-size:14px}.top .brand{gap:3px}.top .brand .crest{width:25px}.top #themeBtn{width:26px;min-width:26px;padding:1px}.top #langBtn{padding:4px 5px}.top .wrap{gap:4px;padding-inline:5px}}
+@media print{.top .primary{display:none}}
+</style></head>
 <body>
 <header class="top"><div class="wrap">
 <button class="brand" data-action="home" aria-label="Mahir Nihongo"></button>
-<nav class="primary"><button id="learnNav" data-action="go" data-to="learning"></button><button id="examNav" data-action="go" data-to="tests"></button><button id="gameNav" data-action="go" data-to="games"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 5h8q4 0 5 6l1 6q-1 5-6-1H8q-5 6-6 1l1-6q1-6 5-6Z"/><path d="M6 10.5h4M8 8.5v4M15 11h.1M17.5 9h.1"/></svg>Games</button></nav>
+<nav class="primary"><button id="learnNav" data-action="go" data-to="learning"></button><button id="listenNav" data-action="go" data-to="listening65" translate="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 15v-3a9 9 0 0 1 18 0v3M3 13h3q2 0 2 2v4q0 2-2 2H5q-2 0-2-2ZM21 13h-3q-2 0-2 2v4q0 2 2 2h1q2 0 2-2Z"/></svg><span>Listening</span></button><button id="examNav" data-action="go" data-to="tests"></button><button id="gameNav" data-action="go" data-to="games"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 5h8q4 0 5 6l1 6q-1 5-6-1H8q-5 6-6 1l1-6q1-6 5-6Z"/><path d="M6 10.5h4M8 8.5v4M15 11h.1M17.5 9h.1"/></svg>Games</button></nav>
 <span class="spacer"></span>
 <button class="chip" id="langBtn" aria-label="English / বাংলা" data-action="language" translate="no"></button><div id="liveUsers" class="accountCount" hidden translate="no" role="status"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="7" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m2-16a3 3 0 0 1 0 6m4 10v-2a4 4 0 0 0-3-4"/></svg><span id="accountCountLabel"></span><strong id="accountCountValue"></strong></div>
 <button class="chip" id="nameChip" data-action="editName" aria-label="Edit name & photo" title="Edit name & photo"><span id="avatar"></span><span class="nm" id="nameLabel" translate="no"></span></button>
@@ -2379,7 +2397,126 @@ $('.brand').innerHTML=crest+'<b>Mahir Nihongo</b>';
 $('#learnNav').innerHTML=icon('learning')+'Learning';
 $('#examNav').innerHTML=icon('mock')+'Mock tests';
 $('#langBtn').innerHTML=icon('globe')+'<span lang="en">EN</span><i></i><span lang="bn">বাংলা</span>';
-function section(mode){
+function mountListening65(host,home65,lang65){
+const root=host.attachShadow({mode:"open"}), $=s=>root.querySelector(s), pad=n=>String(n).padStart(2,'0');
+const urls=[["/np/secure/0-0001-01-230020/0-0001-01-230020-1.exp/minna_shokyu_1_001.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-1.exp/minna_shokyu_1_002.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-1.exp/minna_shokyu_1_003.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-1.exp/minna_shokyu_1_004.mp3"],["/np/secure/0-0001-01-230020/0-0001-01-230020-2.exp/minna_shokyu_1_005.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-2.exp/minna_shokyu_1_006.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-2.exp/minna_shokyu_1_007.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-2.exp/minna_shokyu_1_008.mp3"],["/np/secure/0-0001-01-230020/0-0001-01-230020-3.exp/minna_shokyu_1_009.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-3.exp/minna_shokyu_1_010.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-3.exp/minna_shokyu_1_011.mp3"],["/np/secure/0-0001-01-230020/0-0001-01-230020-4.exp/minna_shokyu_1_012.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-4.exp/minna_shokyu_1_013.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-4.exp/minna_shokyu_1_014.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-4.exp/minna_shokyu_1_015.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-4.exp/minna_shokyu_1_016.mp3"],["/np/secure/0-0001-01-230020/0-0001-01-230020-5.exp/minna_shokyu_1_017.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-5.exp/minna_shokyu_1_018.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-5.exp/minna_shokyu_1_019.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-5.exp/minna_shokyu_1_020.mp3"],["/np/secure/0-0001-01-230020/0-0001-01-230020-6.exp/minna_shokyu_1_021.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-6.exp/minna_shokyu_1_022.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-6.exp/minna_shokyu_1_023.mp3"],["/np/secure/0-0001-01-230020/0-0001-01-230020-7.exp/minna_shokyu_1_024.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-7.exp/minna_shokyu_1_025.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-7.exp/minna_shokyu_1_026.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-7.exp/minna_shokyu_1_027.mp3"],["/np/secure/0-0001-01-230020/0-0001-01-230020-8.exp/minna_shokyu_1_028.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-8.exp/minna_shokyu_1_029.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-8.exp/minna_shokyu_1_030.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-8.exp/minna_shokyu_1_031.mp3"],["/np/secure/0-0001-01-230020/0-0001-01-230020-9.exp/minna_shokyu_1_032.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-9.exp/minna_shokyu_1_033.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-9.exp/minna_shokyu_1_034.mp3"],["/np/secure/0-0001-01-230020/0-0001-01-230020-10.exp/minna_shokyu_1_035.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-10.exp/minna_shokyu_1_036.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-10.exp/minna_shokyu_1_037.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-10.exp/minna_shokyu_1_038.mp3"],["/np/secure/0-0001-01-230020/0-0001-01-230020-11.exp/minna_shokyu_1_039.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-11.exp/minna_shokyu_1_040.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-11.exp/minna_shokyu_1_041.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-11.exp/minna_shokyu_1_042.mp3"],["/np/secure/0-0001-01-230020/0-0001-01-230020-12.exp/minna_shokyu_1_043.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-12.exp/minna_shokyu_1_044.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-12.exp/minna_shokyu_1_045.mp3"],["/np/secure/0-0001-01-230020/0-0001-01-230020-13.exp/minna_shokyu_1_046.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-13.exp/minna_shokyu_1_047.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-13.exp/minna_shokyu_1_048.mp3"],["/np/secure/0-0001-01-230020/0-0001-01-230020-14.exp/minna_shokyu_1_049.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-14.exp/minna_shokyu_1_050.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-14.exp/minna_shokyu_1_051.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-14.exp/minna_shokyu_1_052.mp3"],["/np/secure/0-0001-01-230020/0-0001-01-230020-15.exp/minna_shokyu_1_053.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-15.exp/minna_shokyu_1_054.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-15.exp/minna_shokyu_1_055.mp3"],["/np/secure/0-0001-01-230020/0-0001-01-230020-16.exp/minna_shokyu_1_056.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-16.exp/minna_shokyu_1_057.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-16.exp/minna_shokyu_1_058.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-16.exp/minna_shokyu_1_059.mp3"],["/np/secure/0-0001-01-230020/0-0001-01-230020-17.exp/minna_shokyu_1_060.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-17.exp/minna_shokyu_1_061.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-17.exp/minna_shokyu_1_062.mp3"],["/np/secure/0-0001-01-230020/0-0001-01-230020-18.exp/minna_shokyu_1_063.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-18.exp/minna_shokyu_1_064.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-18.exp/minna_shokyu_1_065.mp3"],["/np/secure/0-0001-01-230020/0-0001-01-230020-19.exp/minna_shokyu_1_066.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-19.exp/minna_shokyu_1_067.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-19.exp/minna_shokyu_1_068.mp3"],["/np/secure/0-0001-01-230020/0-0001-01-230020-20.exp/minna_shokyu_1_069.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-20.exp/minna_shokyu_1_070.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-20.exp/minna_shokyu_1_071.mp3"],["/np/secure/0-0001-01-230020/0-0001-01-230020-21.exp/minna_shokyu_1_072.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-21.exp/minna_shokyu_1_073.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-21.exp/minna_shokyu_1_074.mp3"],["/np/secure/0-0001-01-230020/0-0001-01-230020-22.exp/minna_shokyu_1_075.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-22.exp/minna_shokyu_1_076.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-22.exp/minna_shokyu_1_077.mp3"],["/np/secure/0-0001-01-230020/0-0001-01-230020-23.exp/minna_shokyu_1_078.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-23.exp/minna_shokyu_1_079.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-23.exp/minna_shokyu_1_080.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-23.exp/minna_shokyu_1_081.mp3"],["/np/secure/0-0001-01-230020/0-0001-01-230020-24.exp/minna_shokyu_1_082.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-24.exp/minna_shokyu_1_083.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-24.exp/minna_shokyu_1_084.mp3"],["/np/secure/0-0001-01-230020/0-0001-01-230020-25.exp/minna_shokyu_1_085.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-25.exp/minna_shokyu_1_086.mp3","/np/secure/0-0001-01-230020/0-0001-01-230020-25.exp/minna_shokyu_1_087.mp3"]], titles=[["はじめまして","How do you do?","প্রথম পরিচয়"],["これからお世話になります","I look forward to being your neighbour.","নতুন প্রতিবেশীর সঙ্গে পরিচয়"],["これをください","I’ll take this one, please.","এটা দিন, দয়া করে।"],["そちらは何時までですか","What time do you close?","আপনারা কয়টা পর্যন্ত খোলা রাখেন?"],["この電車は甲子園へ行きますか","Does this train go to Koshien?","এই ট্রেন কি কোশিয়েন যায়?"],["いっしょに行きませんか","Would you like to come along?","একসঙ্গে যাবেন?"],["いらっしゃい","Welcome!","স্বাগতম!"],["そろそろ失礼します","I should get going.","এবার আমাকে উঠতে হবে।"],["残念ですが","I’m afraid I can’t.","দুঃখিত, পারছি না।"],["ナンプラー、ありますか","Do you have fish sauce?","ফিশ সস আছে?"],["これ、お願いします","This one, please.","এটা নেব, দয়া করে।"],["祇園祭はどうでしたか","How was the Gion Festival?","গিওন উৎসব কেমন ছিল?"],["別々にお願いします","Separate bills, please.","বিল আলাদা করে দিন।"],["みどり町までお願いします","To Midoricho, please.","মিদোরিচো পর্যন্ত নিয়ে চলুন।"],["ご家族は？","What about your family?","আপনার পরিবারে কে কে আছেন?"],["使い方を教えてください","Could you show me how to use it?","ব্যবহারটা শিখিয়ে দেবেন?"],["どうしましたか","What’s wrong?","কী হয়েছে?"],["趣味は何ですか","What’s your hobby?","আপনার শখ কী?"],["ダイエットはあしたからします","I’ll start my diet tomorrow.","কাল থেকে ডায়েট করব।"],["いっしょに行かない？","Want to come along?","সঙ্গে যাবে?"],["わたしもそう思います","I think so too.","আমারও তাই মনে হয়।"],["どんな部屋をお探しですか","What kind of room are you looking for?","কেমন ঘর খুঁজছেন?"],["どうやって行きますか","How do I get there?","সেখানে কীভাবে যাব?"],["手伝いに行きましょうか","Shall I come and help?","আমি কি সাহায্য করতে আসব?"],["いろいろお世話になりました","Thank you for everything.","সব রকম সহযোগিতার জন্য ধন্যবাদ।"]];
+let page='list',group=0,lesson=1,track=0,speed=1,repeat=false,pos=0,playing=false,bn=lang65==='bn',active=true;
+const T=(en,be)=>bn?be:en;
+const controls=(a,label,cl='')=>'<button class="'+cl+'" data-go="'+a+'">'+label+'</button>';
+const source='https://www.3anet.co.jp/np/en/resrcs/230020/';
+const audio=new Audio();audio.preload='none';
+const paths={
+book:'M12 6Q7 2 2 5v15q5-3 10 0 5-3 10 0V5q-5-3-10 1v14',
+phones:'M3 15v-3a9 9 0 0 1 18 0v3M3 13h3q2 0 2 2v4q0 2-2 2H5q-2 0-2-2ZM21 13h-3q-2 0-2 2v4q0 2 2 2h1q2 0 2-2Z',
+exam:'M9 5H6q-2 0-2 2v13q0 2 2 2h12q2 0 2-2V7q0-2-2-2h-3M9 3h6v4H9zM8 12h8M8 16h6',
+game:'M8 5h8q4 0 5 6l1 6q-1 5-6-1H8q-5 6-6 1l1-6q1-6 5-6Z M6 10.5h4M8 8.5v4M15 11h.1M17.5 9h.1',
+people:'M9 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8M2 21v-2q0-5 7-5t7 5v2M16 4q5 3 0 6M18 15q4 1 4 6',
+moon:'M20 14A9 9 0 0 1 10 3a9 9 0 1 0 10 11Z',arrow:'M4 12h16m-7-7 7 7-7 7',right:'M9 5l7 7-7 7',back:'M15 5l-7 7 7 7',prev:'M19 5 8 12l11 7zM5 5v14',next:'M5 5l11 7-11 7zM19 5v14',play:'M7 4l13 8-13 8z',pause:'M7 5h3v14H7zM15 5h3v14h-3z',repeat:'M3 10V8q0-3 4-3h13m-3-3 3 3-3 3M21 14v2q0 3-4 3H4m3 3-3-3 3-3',sound:'M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q7 7 0 14',wave:'M3 10v4M8 5v14M13 2v20M18 7v10M22 10v4',chat:'M3 12a9 8 0 1 1 5 7l-5 2 1-5zM8 12h.1m4 0h.1m4 0h.1'
+};
+function icon(n,size=20){return '<svg aria-hidden="true" class="ic" viewBox="0 0 24 24" width="'+size+'" height="'+size+'" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="'+(['play','pause','prev','next'].includes(n)?'currentColor':'none')+'"><path d="'+paths[n]+'"/></svg>'}
+const illustration=`<svg viewBox="0 0 224 170" aria-hidden="true">
+<circle cx="114" cy="100" r="79" fill="#ffd099"/><path d="M0 163 55 115l27 17 57-52 85 80v12H0" fill="#edba89"/>
+<path fill="#fff6e5" d="M85 47q-1-7 7-7 5-13 16-4 12-1 13 11zm52 15q0-6 6-6 5-10 13-4 9 0 9 10z"/>
+<g transform="translate(65 87) rotate(21)">
+<path fill="#ffd2ae" d="M-13 11v30l17 5 2-19q20 0 20-20l-5-28h-37Z"/>
+<path fill="#173943" d="M22-6q15-15-3-22-13-11-36-1-16 8-11 32 3 14 14 18L-9 7q9 0 8-13 11 4 23 0Z"/>
+<circle cx="-7" cy="8" r="6" fill="#ffd2ae"/><path fill="none" stroke="#3d2b26" stroke-width="2" stroke-linecap="round" d="M12 7q2 2 5 0m0 12 4-1"/>
+<ellipse cx="10" cy="13" rx="5" ry="3" fill="#ffac85"/><path d="M-18 30 4 38l18 59-66 12q-1-60 26-79" fill="#116a63"/><path d="m-16 25 21 7 2 14-27-13Z" fill="#fffdf8"/><path d="M-14 51q-8 18-7 42" fill="none" stroke="#0a544e" stroke-width="3"/>
+</g>
+<g transform="translate(163 85) rotate(-22) scale(-1 1)">
+<path d="M17-25q-41-17-45 13l-9 70L6 43z" fill="#452b31"/>
+<circle cx="-23" cy="-22" r="16" fill="#452b31"/><path fill="#ffccaa" d="M-13 12v30L4 45l2-18q22 0 20-26l-5-20h-39z"/>
+<path fill="#452b31" d="M27-3q-3-36-36-28-26 4-17 32l11 19 8-18q14 0 17-14l4 9 7 1-1-7 3 7Z"/>
+<circle cx="-6" cy="8" r="6" fill="#ffccaa"/><path fill="none" stroke="#3d2b26" stroke-width="2" stroke-linecap="round" d="M12 6q3 3 6 0m-1 13 4-1"/>
+<ellipse cx="10" cy="13" rx="5" ry="3" fill="#ff9e80"/><circle cx="-7" cy="14" r="3" fill="#fff6e5"/>
+<path d="M-18 30 4 36l18 74-65-1q-2-65 25-79" fill="#cc4b37"/><path d="M-14 30q11 13 18 5l4 9q-13 5-26-11Z" fill="#fff2da"/><path d="M-17 53q-4 20-2 44" stroke="#ac3e30" stroke-width="3" fill="none"/>
+</g>
+<g stroke="#b65336" fill="none" stroke-linecap="round" stroke-width="3"><path d="M114 72v-9m-9 11-4-6m21 7 5-7"/></g>
+</svg>`;
+function listening(){
+const current=titles[lesson-1],top=T('N5 Listening','N5 লিসেনিং');
+const linkBack=page==='lesson'?controls('list',icon('back',16)+top):controls('home',icon('back',16)+T('Dashboard','ড্যাশবোর্ড'));
+const aside='<div class="heading"><h1>'+top+'</h1><span>'+T('25 lessons','২৫টি লেসন')+'</span></div><p class="mild">'+T('Choose a lesson to listen and practise.','শোনার জন্য একটি লেসন বেছে নিন।')+'</p><div class="filter">'+[0,1,2,3,4].map(g=>controls('g'+g,(1+g*5)+'–'+(5+g*5),g===group?'on':'')).join('')+'</div>'+
+titles.slice(group*5,group*5+5).map(([title,en,be],i)=>{const n=group*5+i+1;return controls('l'+n,'<span class="square">'+pad(n)+'</span><span><span class="title" lang="ja">'+title+'</span><span class="caption">'+T(en,be)+'</span></span>'+icon('right',16),'lesson '+(lesson===n?'on':''))}).join('')+'<div class="notes">'+icon('phones',16)+T('Each lesson starts with a dialogue.','প্রতি লেসনে প্রথমেই কথোপকথন শুনুন।')+'</div>'+(group<4?controls('g'+(group+1),T('Next 5 lessons','পরের ৫টি লেসন')+icon('arrow',16),'next'):'');
+return '<div class="crumb mobile">'+linkBack+icon('right',14)+'<b>'+(page==='lesson'?T('Lesson ','লেসন ')+pad(lesson):top)+'</b></div><div class="crumb desktop">'+controls('home',T('Dashboard','ড্যাশবোর্ড'))+icon('right',14)+'<b>'+top+'</b></div><div class="pane show-'+page+'"><aside>'+aside+'</aside><div class="detail">'+detail(current)+'</div></div>'
+}
+function tracks(){return [T('Dialogue','কথোপকথন'),...Array.from({length:urls[lesson-1].length-1},(_,i)=>T('Mondai ','মোনদাই ')+(i+1))]}
+const fmt=x=>Math.floor(x/60)+':'+pad(Math.floor(x)%60),lengths=[];
+function detail([title,en,be]){
+ const list=tracks();
+ return '<div class="poster"><div><div class="label">第'+lesson+'課'+('　'+['','だいいっか','だいにか','だいさんか','だいよんか','だいごか','だいろっか','だいななか','だいはっか','だいきゅうか','だいじゅっか','だいじゅういっか','だいじゅうにか','だいじゅうさんか','だいじゅうよんか','だいじゅうごか','だいじゅうろっか','だいじゅうななか','だいじゅうはっか','だいじゅうきゅうか','だいにじゅっか','だいにじゅういっか','だいにじゅうにか','だいにじゅうさんか','だいにじゅうよんか','だいにじゅうごか'][lesson])+'</div><h1 lang="ja">'+title+'</h1><p>'+T(en,be)+'</p></div>'+illustration+'</div>'+
+ '<div class="player"><div class="row between"><strong>'+list[track]+'</strong><span class="pill">'+T('Audio ','ট্র্যাক ')+(track+1)+' / '+list.length+'</span></div>'+
+ '<div class="wave">'+Array.from({length:65},(_,i)=>'<i style="height:'+Math.round(13+78*Math.abs(Math.sin(i*21.5+1)*Math.cos(i*.26+track)))+'%"></i>').join('')+'<input type="range" min="0" max="100" aria-label="Position" value="'+pos+'"></div><div class="time"><span id="clock"></span><span>'+'<span id="full">–:––</span>'+'</span></div>'+
+ '<div class="controls">'+controls('speed',speed+'×')+controls('previous',icon('prev',22))+controls('play',icon(playing?'pause':'play',23),'play')+controls('forward',icon('next',22))+controls('loop',icon('repeat',20),repeat?'active':'')+'</div><div class="msg" role="status"></div></div>'+
+ '<div class="parts"><div class="row between"><h2>'+T('Lesson audio','লেসনের অডিও')+'</h2><span class="mild">'+list.length+T(' tracks','টি ট্র্যাক')+'</span></div>'+list.map((t,i)=>controls('t'+i,'<span class="finger">'+icon(i===track?'wave':'play',i===track?19:14)+'</span><span><b>'+t+'</b><span class="caption" lang="ja">'+(i?'問題 '+i:'会話')+'</span></span><span class="dur">'+'#'+urls[lesson-1][i].match(/(\d+)\.mp3$/)[1]+'</span>','clip '+(i===track?'on':''))).join('')+'</div>'+
+ (lesson<25?controls('l'+(lesson+1),T('Next lesson','পরের লেসন')+' · '+pad(lesson+1)+icon('arrow',17),'next'):controls('list',T('All lessons','সব লেসন'),'next'));
+}
+
+const url=()=> 'https://www.3anet.co.jp'+urls[lesson-1][track];
+function render(){
+ root.innerHTML='<style>'+":host{display:block;text-align:left;font:15px/1.45 \"Segoe UI\",\"Nirmala UI\",sans-serif;--sub:var(--muted);--text:var(--ink);--wash:var(--surface2);--paper:var(--surface);--coral:var(--accent);--jp:\"Yu Gothic\",Meiryo,sans-serif;color:var(--ink)}*{box-sizing:border-box}html{scrollbar-width:none}button,input,select{color:inherit;font:inherit}button{background:none;padding:0;border:0;cursor:pointer;text-align:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:hover{filter:brightness(.94)}button:focus-visible,select:focus-visible{outline:3px solid #ff8c4c}svg{display:block;flex-shrink:0}h1,h2,h3,p{margin:0}h1,h2{font-family:var(--serif);letter-spacing:-.6px;line-height:1.16}.row,.wrap,header nav,.brand,.user,.tabs button,.notes,.action,.tool,.avatars,.time,.controls,.clip,.lesson,.side,.filter{display:flex;align-items:center}.between{justify-content:space-between}.row{gap:10px}.label{color:var(--accent);font-weight:700;font-size:11px;letter-spacing:1.6px;text-transform:uppercase}.level strong,.level span,.caption{display:block}.level strong{margin:8px 0 3px}.level span,.caption,.mild{color:var(--sub);font-size:14px}.square,.clip .finger{display:grid;place-items:center}.poster{position:relative;isolation:isolate;overflow:hidden;border-radius:20px}.crumb{display:flex;gap:5px;align-items:center;color:var(--sub);font-size:14px;margin:0 0 16px}.crumb button{display:flex;align-items:center;gap:4px;min-height:24px}.crumb b{color:var(--accent)}.pane{display:grid;grid-template-columns:360px 1fr;gap:28px;align-items:start}.pane aside{max-height:calc(100dvh - 156px);min-height:390px;overflow:auto;padding-right:10px;scrollbar-width:thin;scrollbar-color:#b2c4be transparent}.heading{display:flex;gap:12px;align-items:center;margin:0 0 14px}.heading h1{font-size:30px}.heading>span{font-size:13px;color:var(--accent);background:var(--wash);padding:4px 10px;border-radius:20px;font-weight:600}.filter{gap:6px;margin:15px 0}.filter button{flex:1;border-radius:9px;border:1px solid var(--line);padding:8px;text-align:center;background:var(--paper);font-size:14px;font-weight:600;white-space:nowrap}.filter .on{background:#11695b;border-color:#11695b;color:white}.lesson,.clip{width:100%;gap:13px;min-height:74px;padding:12px 14px;background:var(--paper);border:1px solid var(--line);border-radius:14px;margin:0 0 9px;box-shadow:var(--shadow)}.lesson .square{width:43px;height:45px;color:var(--accent);background:var(--wash);border-radius:11px;font-weight:bold;font-size:16px;flex-shrink:0;font-variant-numeric:tabular-nums}.lesson .title{font:700 15px/1.55 var(--jp)}.lesson .caption,.clip .caption{font-size:13px;margin-top:3px}.lesson .ic,.clip>.ic,.clip .dur{margin-left:auto;color:var(--sub)}.lesson.on,.clip.on{border-color:#62a898;background:var(--wash)}.lesson.on .square,.clip.on .finger{background:#11695b;color:white}.lesson.on .ic,.clip.on .ic{color:var(--accent)}.clip.on .finger .ic{color:white}.notes{padding:9px 0;gap:8px;color:var(--sub);font-size:12px}.poster{background:linear-gradient(118deg,#fff1d9,#ffe4ca);padding:30px 26px;color:#172f35;min-height:163px;display:flex;align-items:center}.poster h1{font:700 32px/1.35 var(--jp);margin:6px 0;letter-spacing:-1px}.poster p{font:18px Georgia}.poster .label{color:#a13825;font:700 13px var(--jp);letter-spacing:1px}.poster>svg{position:absolute;bottom:0;right:1%;width:40%;max-height:98%;z-index:-1}.poster>div{width:62%}\n.player{padding:19px 24px;background:var(--paper);margin:15px 0 23px;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.player strong{font-size:17px}.pill{color:var(--accent);background:var(--wash);border-radius:6px;font-size:11px;padding:3px 9px;font-weight:650;letter-spacing:.4px}.wave{height:48px;display:flex;align-items:center;gap:3px;position:relative;margin-top:12px}.wave i{border-radius:6px;flex:1;background:#cadbd6}.wave i.fill{background:var(--accent)}.wave input{position:absolute;inset:0;width:100%;margin:0;opacity:0;cursor:pointer}.time,.dur{font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums}.time{justify-content:space-between}.controls{justify-content:space-evenly;margin-top:4px;gap:7px}.controls button{color:var(--sub);display:grid;place-items:center;min-width:39px;min-height:41px;font-weight:650;font-size:15px}.controls .play{color:white;background:#11695b;width:60px;height:60px;border-radius:50%;box-shadow:0 5px 12px #14695725}.controls .active{color:var(--coral)}.clip .finger{width:36px;height:36px;border-radius:50%;background:var(--bg);color:var(--sub);border:1px solid var(--line);flex-shrink:0}.clip{min-height:64px;padding:10px 16px;margin:9px 0;box-shadow:none}.clip b{font-size:15px}.clip .caption{display:inline;margin-left:10px;font-family:var(--jp)}.clip.on{color:var(--accent)}.parts h2{font-size:23px}.next{margin-top:16px;display:flex;align-items:center;justify-content:center;color:var(--accent);gap:10px;font-weight:650;min-height:44px;width:100%;border-radius:12px;background:var(--wash)}.mobile{display:none}@media(max-width:1000px){.pane{grid-template-columns:310px 1fr}.poster h1{font-size:25px}.poster>svg{width:38%}}\n@media(max-width:875px){\n.pane{display:block}.pane aside{min-height:0;max-height:none;overflow:visible;padding:0}.pane.show-lesson aside,.pane.show-list .detail,.desktop{display:none}.mobile{display:flex}.crumb{font-size:13px;margin-bottom:13px}.heading h1{font-size:27px}.heading{gap:8px;margin-bottom:6px}.heading>span{font-size:12px}.poster{padding:20px 14px;border-radius:16px;min-height:126px}.poster>svg{width:42%;right:0}.poster .label{font-size:11px}.poster h1{font-size:clamp(20px,5.8vw,28px);margin:4px 0}.poster p{font-size:16px}.player{padding:14px 16px;margin:12px 0 18px;border-radius:15px}.player strong{font-size:16px}.wave{height:40px;margin-top:10px;gap:2px}.controls .play{height:50px;width:50px}.parts h2{font-size:21px}.clip{min-height:54px;padding:9px 12px;margin:7px 0;border-radius:12px;gap:10px}.clip b{font-size:14px}.clip .caption{font-size:12px}.clip .finger{width:32px;height:32px}.next{margin-top:11px}} @media(max-width:389px){.poster h1{font-size:19px}.poster p{font-size:14px}.heading h1{font-size:23px}}\n:host{padding-block:22px}.clip.on .finger .ic{color:white}.controls .play{color:white}.wave:focus-within{outline:2px solid var(--accent)}.clip .dur{font-size:13px}.poster h1{overflow-wrap:anywhere;text-wrap:balance}.poster p{line-height:1.3}.filter button{padding:9px 3px;min-width:0}.filter{gap:4px}.lesson>span:nth-child(2){overflow-wrap:anywhere}.controls button{min-height:44px}.notes a,.source a{color:var(--accent)}.source{margin:14px 0;font-size:13px;color:var(--sub)}.source a{text-underline-offset:3px}.msg{color:var(--accent);font-size:13px;text-align:center}.msg:not(:empty){padding-top:8px}.controls button:disabled{opacity:.35}.clip .caption{margin-left:6px}.pane>*{min-width:0}.lesson .square{width:38px;height:39px}.lesson{gap:10px}.wave i{min-width:1px}.poster .label{letter-spacing:0}.filter .on{color:white}button.active{outline:2px solid var(--accent);border-radius:50%} @media(max-width:875px){:host{padding-block:15px 22px}.detail{max-width:670px;margin:auto}.poster>svg{right:-1%}.poster>div{width:61%}}@media(max-width:360px){.wave{gap:1px}.clip .caption{display:block;margin-left:0;font-size:11px}.lesson{padding:10px}.filter button{font-size:12px}.controls{gap:3px}.player{padding:10px}}\n"+'</style>'+listening()+'<div class="source">'+T('Streaming from ','অডিওর উৎস ')+ '<a href="'+source+'" target="_blank" rel="noopener noreferrer">3A Corporation · Minna no Nihongo I · 2nd ed. ↗</a></div>';
+ update()
+}
+function update(){
+ if(!active||!$('.wave'))return;
+ const loaded=audio.src===url(), duration=loaded&&Number.isFinite(audio.duration)?audio.duration:0;
+ pos=loaded?audio.currentTime:0;
+ const f=duration?pos/duration:0;
+ root.querySelectorAll('.wave i').forEach((b,i)=>b.classList.toggle('fill',i/65<f));
+ const seek=$('.wave input');seek.value=100*f;seek.disabled=!duration;
+ $('#clock').textContent=fmt(pos);$('#full').textContent=duration?fmt(duration):'–:––';
+ const isPlaying=loaded&&!audio.paused;
+ if(playing!==isPlaying||!$('.play').hasAttribute('aria-label'))$('.play').innerHTML=icon(isPlaying?'pause':'play',23);
+ playing=isPlaying;
+ const tips=['Playback speed','Previous track',playing?'Pause':'Play','Next track','Repeat'];
+ root.querySelectorAll('.controls button').forEach((b,i)=>b.setAttribute('aria-label',tips[i]));
+ $('[data-go=loop]').setAttribute('aria-pressed',String(repeat));
+ $('[data-go=previous]').disabled=track===0;
+ $('[data-go=forward]').disabled=track===tracks().length-1;
+ $('.msg').textContent=loaded&&audio.error?T('Could not stream. Retry or use the publisher link below.','অডিও চালু হয়নি। আবার চেষ্টা করুন বা নিচের প্রকাশকের লিংক খুলুন।'):loaded&&!audio.paused&&audio.readyState<3?T('Loading…','লোড হচ্ছে…'):'';
+}
+function stop(){audio.pause();audio.removeAttribute('src');audio.load();playing=false;pos=0}
+function play(){
+ if(audio.src!==url()||audio.error){audio.src=url();audio.load()}
+ audio.loop=repeat;audio.playbackRate=speed;
+ audio.play().catch(err=>{if(active&&err.name!=='AbortError'){$('.msg').textContent=err.name==='NotAllowedError'?T('Tap play to listen.','শুনতে প্লে চাপুন।'):T('Try again or use the publisher link below.','আবার চেষ্টা করুন বা প্রকাশকের লিংক খুলুন।')}})
+}
+for(const type of ['timeupdate','loadedmetadata','durationchange','error','playing','waiting','play','pause','ended'])audio.addEventListener(type,update);
+root.addEventListener('input',e=>{if(e.target.type==='range'&&Number.isFinite(audio.duration)){audio.currentTime=audio.duration*e.target.value/100;update()}});
+root.addEventListener('click',e=>{
+ const go=e.target.closest('[data-go]')?.dataset.go;if(!go||!active)return;
+ if(go==='home')return home65();
+ if(go==='play')return audio.paused?play():audio.pause();
+ if(go==='speed'){speed=({1:1.25,1.25:1.5,1.5:.75,.75:1})[speed];audio.playbackRate=speed;render();return}
+ if(go==='loop'){repeat=!repeat;audio.loop=repeat;render();return}
+ if(go==='list'||/^g\d/.test(go)){
+  stop();page='list';track=0;if(go!=='list'){group=+go.slice(1);lesson=group*5+1}
+  render();window.scrollTo(0,0);return;
+ }
+ if(/^l\d/.test(go)){
+  lesson=+go.slice(1);group=Math.floor((lesson-1)/5);track=0;page='lesson';window.scrollTo(0,0)
+ }else if(/^t\d/.test(go)){track=+go.slice(1)}
+ else if(go==='previous'||go==='forward')track+=go==='previous'?-1:1;
+ else return;
+ render();play()
+});
+function pauseHidden(){audio.pause()}
+window.addEventListener('pagehide',pauseHidden);render();
+return {language(v){bn=v==='bn';render()},destroy(){active=false;stop();window.removeEventListener('pagehide',pauseHidden)}}
+}
+
+
+let practice65=null;
+function close65(){practice65?.destroy();practice65=null;document.querySelector('#listenNav')?.removeAttribute('aria-current')}
+function open65(){
+ stopTimer();window.onbeforeunload=null;
+ document.querySelectorAll('.primary button').forEach(b=>b.removeAttribute('aria-current'));
+ document.querySelector('#listenNav').setAttribute('aria-current','page');
+ app.innerHTML='<div translate="no" id="lessonAudio65"></div>';
+ practice65=mountListening65(document.querySelector('#lessonAudio65'),()=>route(''),language);
+ window.scrollTo(0,0)
+}
+function section(mode){close65();
  for(const [id,on] of [['learnNav',!mode],['examNav',mode]]){
  const el=$('#'+id);if(on)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')
  }
@@ -2981,7 +3118,7 @@ function route(to){
   if(to==="learning"){renderHome();$(".levels",app)?.scrollIntoView({block:"start"});return;}
   rememberPosition();reading=null;shownReport=null;
   section(/mock|mcqhub|^tests$|^exam/.test(to));
-  if(to==="games")return lobby();if(to==="tests")return renderTests();
+  if(to==="listening65")return open65();if(to==="games")return lobby();if(to==="tests")return renderTests();
   const ex=/^exam(\d+)$/.exec(to); if(ex) return startExam(Number(ex[1]));
   if(to==="n1")return renderN1();
   if(to==="n1kanji")return renderN1Kanji();
@@ -3916,7 +4053,7 @@ function translateTree(root){
  }
  for(const child of root.childNodes)translateTree(child)
 }
-function applyLanguage(){
+function applyLanguage(){practice65?.language(language);document.querySelector('#listenNav span').textContent=language==='bn'?'লিসেনিং':'Listening';
  document.documentElement.lang=language;
  $('#langBtn').setAttribute('aria-pressed',String(language==='bn'));
  updateName();translateTree(document.body)
