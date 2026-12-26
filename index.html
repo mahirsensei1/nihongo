@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Mahir Nihongo | 26 | 2026-12-15 | Based on ChatGPT/25 -->
+<!-- Mahir Nihongo | 67 | Single-site checkout -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -8,6 +8,30 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://apis.google.com; frame-src https://mahir-nihongo.firebaseapp.com; worker-src 'self'; connect-src 'self' https://mahir-nihongo.firebaseapp.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; style-src 'unsafe-inline'; img-src data: blob:; media-src 'self' blob: https://www.3anet.co.jp https://mahir-nihongo-audio.mb9453255.workers.dev; base-uri 'none'; form-action 'none'">
+<script>
+// Enter the payment-capable site before starting Firebase on an old public address.
+// Never forward untrusted query strings, fragments, session tokens or user data.
+(() => {
+ const canonical='https://mahir-nihongo-learning.mb9453255.workers.dev';
+ if(location.origin===canonical)return;
+ const legacy=['mahirsensei1.github.io','abdullahalmahir.com','www.abdullahalmahir.com'];
+ if(!legacy.includes(location.hostname)&&location.protocol!=='file:')return;
+ const target=canonical+'/'+(location.search==='?payments=review'?'?payments=review':'');
+ window.moving67=true;
+ document.documentElement.hidden=true;
+ const fallback=()=>{
+  const link=document.createElement('a');
+  link.href=target;
+  link.textContent='Mahir Nihongo খুলুন · Open Mahir Nihongo';
+  link.style.cssText='display:block;text-align:center;padding:48px 16px;font:600 18px sans-serif;color:#116760';
+  document.body.replaceChildren(link);
+  document.documentElement.hidden=false;
+ };
+ document.addEventListener('DOMContentLoaded',fallback,{once:true});
+ location.replace(target);
+})();
+
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b94332'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23fff9ec' font-family='serif'%3E%E6%97%A5%3C/text%3E%3C/svg%3E">
 <style>
 :root{
@@ -1263,7 +1287,11 @@ body:has(#paidDialog[open]){overflow:hidden}
 .payActions .p66link{margin-top:0!important;width:auto!important}
 #adminBar66{margin:12px auto;min-width:140px}
 #adminBar66[hidden]{display:none}
-.p66pay .instructions66{padding:12px 14px;border-top:1px solid var(--line);line-height:1.6}
+#adminSwitch66:not([hidden]){display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:14px auto;padding:14px 16px;width:min(92%,680px);box-sizing:border-box;background:#fff6e4;color:#663e14;border:1px solid #edce96;border-radius:14px;font-size:15px}
+#adminSwitch66 small{display:block;overflow-wrap:anywhere;margin-top:4px}
+#adminSwitch66>div{min-width:0}
+#adminSwitch66 .p66link{background:#fff;color:#096860}
+.order67{display:flex;align-items:center;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;padding:11px 14px;border-bottom:1px solid var(--line);font-size:15px}.order67 span{font-variant-numeric:tabular-nums;color:var(--muted)} #sale66{scroll-margin-top:10px} #sale66 #order66{min-height:48px} .p66bottom #goFreePapers{background:transparent;border-color:var(--line);color:var(--indigo)} .p66pay .instructions66{padding:12px 14px;border-top:1px solid var(--line);line-height:1.6}
 .instructions66 ol{margin:8px 0;padding-inline-start:23px}.instructions66 p{color:var(--muted);font-size:14px}
 .bill66{border:1px solid var(--line);border-radius:13px;padding:14px;margin:10px 0;text-align:left;overflow-wrap:anywhere}
 .payItem66{width:100%;display:block;background:none;color:inherit;border:0;padding:0}
@@ -1286,7 +1314,7 @@ body:has(#paidDialog[open]){overflow:hidden}
 <span class="spacer"></span>
 <button class="chip" id="langBtn" aria-label="English / বাংলা" data-action="language" translate="no"></button><div id="liveUsers" class="accountCount" hidden translate="no" role="status"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="7" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m2-16a3 3 0 0 1 0 6m4 10v-2a4 4 0 0 0-3-4"/></svg><span id="accountCountLabel"></span><strong id="accountCountValue"></strong></div>
 <button class="chip" id="nameChip" data-action="editName" aria-label="Edit name & photo" title="Edit name & photo"><span id="avatar"></span><span class="nm" id="nameLabel" translate="no"></span></button>
-<button class="icon-btn" id="themeBtn" data-action="theme" aria-label="Switch theme"></button></div></header><button id="adminBar66" data-action="go" data-to="admin66" class="p66link" hidden translate="no"></button>
+<button class="icon-btn" id="themeBtn" data-action="theme" aria-label="Switch theme"></button></div></header><button id="adminBar66" data-action="go" data-to="admin66" class="p66link" hidden translate="no"></button><div id="adminSwitch66" hidden translate="no"></div>
 <button id="syncIssue" hidden></button><div id="printOnly" aria-hidden="true"></div>
 <main class="wrap" id="app"></main><dialog id="signInGate" aria-labelledby="signInHeading" translate="no">
  <div class="dlg"><h3 id="signInHeading"></h3><p id="signInCopy"></p><p id="signInError" role="status" hidden></p>
@@ -1353,6 +1381,7 @@ body:has(#paidDialog[open]){overflow:hidden}
 <script>
 (() => {
 "use strict";
+if(window.moving67)return;
 function unpack59(base64,size){
  const s=atob(base64),b=new Uint8Array(size);let i=0,j=0;
  while(i<s.length){
@@ -1560,6 +1589,20 @@ function paint66(){
  document.querySelectorAll('.payLinks66').forEach(b=>{b.innerHTML=links66()});
  const bar=$('#adminBar66');
  if(bar){bar.hidden=!current66()?.admin;bar.textContent=G('Admin','অ্যাডমিন')+' · '+num66(current66()?.pending||0)}
+ const hint=$('#adminSwitch66');
+ if(hint){
+  hint.hidden=!(enabled66&&location.search==='?payments=review'&&current66()?.admin===false);
+  if(hint.hidden)hint.replaceChildren();
+  else{
+   hint.innerHTML='<div><strong>'+G('This account has no admin access','এই অ্যাকাউন্টে অ্যাডমিন অনুমতি নেই')+'</strong><small dir="ltr"></small></div><button type="button" class="p66link">'+G('Switch Google account','Google অ্যাকাউন্ট বদলান')+'</button>';
+   hint.querySelector('small').textContent=user.email||'';
+   hint.querySelector('button').onclick=async()=>{
+    if(cloudBusy||!user)return;
+    await accountAction();
+    if(!user&&!cloudBusy)requireAccount()
+   }
+  }
+ }
  document.querySelectorAll('.sets .tile[data-set]').forEach(b=>{
   const n=+b.dataset.set,slot=b.querySelector('.p66badge');
   if(slot&&n>5)slot.outerHTML=setBadge66(n)
@@ -1624,17 +1667,17 @@ function receipt66(r){
 function phoneBox66(){
  return '<div class="p66phone"><div><small>'+G('bKash · Send Money','বিকাশ · Send Money')+'</small><strong id="num66" dir="ltr" lang="en" translate="no">'+phone66+'</strong></div><button class="p66link" type="button" id="copy66">'+logo66('copy')+'<span role="status">'+G('Copy number','নম্বর কপি')+'</span></button></div>'
 }
-async function checkout66(lv,cached=false){
+async function checkout66(lv,cached=false,selectedOrder=null){
  const slot=$('#sale66');if(!slot)return;
  const valid=()=>slot.isConnected&&slot.dataset.lv===lv;
  if(!enabled66){
-  slot.innerHTML='<div class="p66pay">'+phoneBox66()+'<div class="p66warn">'+G('Open the official site and create an order before sending money.','টাকা পাঠানোর আগে মূল সাইটে লগইন করে অর্ডার খুলুন।')+'</div></div><a class="p66link" style="margin-top:8px" href="'+worker66+'/" target="_blank" rel="noopener">'+G('Go to official site','মূল সাইট খুলুন')+logo66('arrow')+'</a>';
-  $('#copy66').onclick=e=>copy66(e.currentTarget);return
+  slot.innerHTML='<p class="p66note">'+G('Preview only. Orders are unavailable here.','এটি প্রিভিউ। এখানে অর্ডার নেওয়া হয় না।')+'</p>';
+  return
  }
  slot.innerHTML='<p role="status">'+G('Checking your package…','প্যাকেজ যাচাই হচ্ছে…')+'</p>';
  try{
   const s=cached?current66():await refresh66();if(!valid()||!s)return;
-  const r=s.rows.find(row=>row.lv===lv);
+  const r=s.rows.find(row=>row.lv===lv&&row.status==='approved'&&row.expiry>s.now)||s.rows.find(row=>row.lv===lv);
   if(s.admin){slot.innerHTML='<div class="bill66">'+G('Administrator access','অ্যাডমিন অ্যাক্সেস')+'</div>';$('.p66bottom span').textContent=lv;$('#goFreePapers').innerHTML=G('Open tests','পরীক্ষা খুলুন')+logo66('arrow');return}
   if(access66(lv)||r?.status==='pending'){
    slot.innerHTML='<div class="p66note">'+(access66(lv)?G('Congratulations! Your tests are open.','অভিনন্দন! আপনার পরীক্ষা খুলেছে।'):G('Submitted for manual verification. Do not pay again.','তথ্য জমা হয়েছে। যাচাই শেষ হলে প্যাকেজ খুলবে। আবার টাকা পাঠাবেন না।'))+'</div>'+receipt66(r)+'<button class="p66link" id="check66">'+G('Refresh','আবার দেখুন')+'</button>';
@@ -1646,13 +1689,18 @@ async function checkout66(lv,cached=false){
   }
   if(!s.can||s.prices[lv]!==price66[lv])throw Error('closed');
   if(!r||r.status==='approved'){
-   slot.innerHTML='<button id="order66" class="p66jump" style="width:100%">'+G('Continue with bKash','বিকাশে পেমেন্টের ধাপ দেখুন')+' · '+priceText66(price66[lv])+logo66('arrow')+'</button><p class="p66note">'+G('An order code will be created. No automatic charge.','একটি অর্ডার কোড পাবেন। নিজে থেকে টাকা কাটবে না।')+'</p>';
-   $('#order66').onclick=async e=>{e.currentTarget.disabled=true;try{await api66('order',{lv});if(valid())await checkout66(lv)}catch(e){retry(e)}};return
+   slot.innerHTML='<button id="order66" class="p66jump" style="width:100%">'+G('Create '+lv+' order',lv+' অর্ডার তৈরি করুন')+' · '+priceText66(price66[lv])+logo66('arrow')+'</button><p class="p66note">'+G('You’ll see your order code and bKash number next. No automatic charge.','পরের ধাপে অর্ডার কোড ও বিকাশ নম্বর দেখবেন। নিজে থেকে টাকা কাটবে না।')+'</p>';
+   $('#order66').onclick=async e=>{e.currentTarget.disabled=true;try{const order=await api66('order',{lv});if(valid())await checkout66(lv,false,order.id)}catch(e){retry(e)}};return
   }
-  if(r.dest!==phone66)throw Error('closed');
+  if(!['draft','review'].includes(r.status)||r.dest!==phone66||r.price!==s.prices[lv]||!r.id)throw Error('closed');
+  if(r.status==='draft'&&r.id!==selectedOrder){
+   slot.innerHTML='<button type="button" id="resume67" class="p66jump" style="width:100%">'+G('Resume '+lv+' order',lv+' · আগের অর্ডার খুলুন')+logo66('arrow')+'</button><p class="p66note">'+G('If you already sent money, only submit your receipt. Do not pay twice.','আগেই টাকা পাঠিয়ে থাকলে শুধু রসিদের তথ্য জমা দিন। আবার টাকা পাঠাবেন না।')+'</p>';
+   $('#resume67').onclick=()=>checkout66(lv,false,r.id);
+   return
+  }
   const fix=r.status==='review';
-  slot.innerHTML='<div class="p66pay">'+(fix?'<div class="p66warn">'+reason66(r.reason)+G('. Correct the form. Do not pay again.','। শুধু তথ্য ঠিক করুন। আবার টাকা পাঠাবেন না।')+'</div>':phoneBox66())+
-   '<div class="instructions66"><b>'+G('Order','অর্ডার')+' · '+r.id+'</b>'+
+  slot.innerHTML='<div class="p66pay"><div class="order67"><strong>'+lv+' · '+priceText66(r.price)+'</strong><span>'+G('Order','অর্ডার')+' · '+esc(r.id)+'</span></div>'+(fix?'<div class="p66warn">'+reason66(r.reason)+G('. Correct the form. Do not pay again.','। শুধু তথ্য ঠিক করুন। আবার টাকা পাঠাবেন না।')+'</div>':phoneBox66())+
+   '<div class="instructions66">'+
    (fix?'':'<ol><li>'+G('Choose Send Money in bKash. Paste the number and verify the recipient.','বিকাশ অ্যাপে Send Money বেছে নম্বর পেস্ট করুন। প্রাপকের নাম ও নম্বর মিলিয়ে নিন।')+'</li><li>'+G('Send exactly '+priceText66(r.price)+' once. Use your short name as the reference.','রেফারেন্সে আপনার ছোট নাম লিখে '+priceText66(r.price)+' একবার পাঠান।')+'</li><li>'+G('Enter the same reference and receipt details below.','একই রেফারেন্স ও রসিদের তথ্য নিচে দিন।')+'</li></ol>')+
    '<p>'+G('Already sent? Only submit the receipt. Never share your PIN or OTP.','আগে পাঠিয়ে থাকলে শুধু তথ্য জমা দিন। PIN বা OTP দেবেন না।')+'</p><p>'+G('Your account email and these details go to the admin for manual review. See My payments for updates.','যাচাইয়ের জন্য আপনার ইমেইল ও নিচের তথ্য অ্যাডমিন দেখবেন। অনুমোদনের খবর পাবেন “আমার পেমেন্ট” অংশে।')+'</p></div></div>'+
    '<form id="claim66"><label>TrxID<input required minlength="6" maxlength="28" pattern="[A-Za-z0-9]{6,28}" name="tx" lang="en" autocapitalize="characters" value="'+esc(r.tx||'')+'"></label><label>'+G('Sender’s last 4 digits','প্রেরকের শেষ ৪ সংখ্যা')+'<input name="last" required inputmode="numeric" pattern="[0-9]{4}" maxlength="4" value="'+esc(r.last||'')+'"></label><label>'+G('Reference in bKash','বিকাশে দেওয়া রেফারেন্স')+'<input name="ref" maxlength="36" required value="'+esc(r.ref||'')+'"></label><label>'+G('Paid at · Dhaka','লেনদেনের সময় · ঢাকা')+'<input type="datetime-local" required name="paid" value="'+(r.paid?dt66(r.paid).replace(' ','T'):'')+'"></label><p role="alert"></p><button class="p66jump">'+G('Submit for review','যাচাইয়ের জন্য জমা দিন')+'</button></form>';
@@ -9850,7 +9898,7 @@ async function accountAction(){
   return;
  }
  cloudBusy=true;paintSync();
- try{const result=await sdk.signInWithPopup(auth,new sdk.GoogleAuthProvider());await enter63(result.user,true)}
+ try{const provider=new sdk.GoogleAuthProvider();provider.setCustomParameters({prompt:"select_account"});const result=await sdk.signInWithPopup(auth,provider);await enter63(result.user,true)}
  catch(error){showSignInError(signInErrorMessage(error))}
  finally{cloudBusy=false;paintSync()}
 }
